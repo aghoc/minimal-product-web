@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>진행 중인 일 확인하고 취소하기 | 도움말 | 루미</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="minimal-product.css">
+</head>
+<body style="color:var(--ink)">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-chev-r" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></symbol>
+</svg>
+<a class="p-skip" href="#main">본문으로 건너뛰기</a>
+<header class="p-topbar" data-theme="light">
+  <div class="p-topbar__in">
+    <a class="p-logo" href="landing.html"><span class="p-logo__mark"></span>루미</a>
+    <nav class="p-nav" aria-label="주 메뉴"><a class="p-nav__link" href="research.html">연구</a><a class="p-nav__link" href="privacy.html">개인정보 보호</a><a class="p-btn" href="landing.html#download">앱 다운로드</a></nav>
+  </div>
+</header>
+
+<main class="p-main p-main--sheet" id="main">
+  <div class="p-sheet" style="padding-top:var(--topbar-h)">
+    <!-- 지역 내비: 도움말 제목 + 작은 검색 -->
+    <div class="p-localnav" style="top:var(--topbar-h)">
+      <div class="p-localnav__in">
+        <a class="p-localnav__title" href="help.html">도움말</a>
+        <div class="p-searchbox p-searchbox--compact" data-p-search style="width:220px">
+          <label class="p-search"><svg class="p-icon p-icon--sm"><use href="#i-search"/></svg><span class="p-sr">도움말 검색</span><input type="search" placeholder="도움말 검색" autocomplete="off"></label>
+          <div class="p-searchpanel" hidden></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="p-doc">
+      <nav class="p-sidebar" aria-label="이 분류의 글">
+        <p class="p-sidebar__title">일 맡기기</p>
+        <div class="p-sidebar__list">
+          <a href="#">루미에게 일 맡기기</a>
+          <a href="#" aria-current="page">진행 중인 일 확인하고 취소하기</a>
+          <a href="#">예약한 작업 관리하기</a>
+          <a href="#">결제 전에 어떻게 확인하나요?</a>
+          <a href="#">루미 대신 화면을 직접 조작하기</a>
+        </div>
+      </nav>
+
+      <article>
+        <p class="p-crumb"><a href="help.html">도움말</a><svg class="p-icon" aria-hidden="true"><use href="#i-chev-r"/></svg><a href="#">일 맡기기</a></p>
+        <h1 class="p-article__title">진행 중인 일 확인하고 취소하기</h1>
+        <p class="p-article__lead">맡긴 일이 어디까지 됐는지 보고, 필요하면 멈추거나 취소할 수 있어요.</p>
+
+        <div class="p-article__body">
+          <section>
+            <h2>진행 상황 보기</h2>
+            <p>루미에게 맡긴 일은 대화 위쪽의 <strong>작업 카드</strong>에 나타나요. 카드를 누르면 지금 하고 있는 단계와 남은 단계를 볼 수 있어요.</p>
+            <div class="p-stepcard">
+              <ol class="p-steps">
+                <li class="p-step"><span class="p-step__n">1</span><div class="p-step__text">대화 위쪽의 <strong>작업 카드</strong>를 누르세요.</div></li>
+                <li class="p-step"><span class="p-step__n">2</span><div class="p-step__text">진행 단계를 확인하세요. 필요하면 아래 버튼을 눌러요.
+                  <ul><li><strong>일시정지</strong>: 잠시 멈춰요. 다시 누르면 이어서 해요.</li><li><strong>취소</strong>: 일을 그만둬요. 이미 끝난 단계는 되돌리지 않아요.</li></ul></div></li>
+                <li class="p-step"><span class="p-step__n">3</span><div class="p-step__text">끝나면 카드에 <strong>완료</strong>가 표시돼요.</div></li>
+              </ol>
+              <!-- 실제: 앱 화면 캡처 이미지를 alt와 함께 넣는다 -->
+              <div class="p-phone" role="img" aria-label="작업 카드 화면 예시"><div class="p-phone__ui"><span class="p-phone__bar" style="width:60%"></span><span class="p-phone__bubble">숙소 예약 중 · 2/3단계</span><span class="p-phone__bar"></span><span class="p-phone__bar" style="width:80%"></span><span class="p-phone__bubble p-phone__bubble--me">잠깐 멈춰 줘</span></div></div>
+            </div>
+          </section>
+
+          <section>
+            <h2>상태별로 할 수 있는 일</h2>
+            <p>작업 상태에 따라 고를 수 있는 버튼이 달라요.</p>
+            <div class="p-tablebox">
+              <table class="p-table">
+                <thead><tr><th>상태</th><th>뜻</th><th>할 수 있는 일</th></tr></thead>
+                <tbody>
+                  <tr><td>진행 중</td><td>루미가 일하고 있어요</td><td>일시정지, 취소</td></tr>
+                  <tr><td>확인 필요</td><td>결제처럼 내 확인이 필요해요</td><td>확인, 거절</td></tr>
+                  <tr><td>멈춤</td><td>잠시 멈춰 있어요</td><td>이어서 하기, 취소</td></tr>
+                  <tr><td>완료</td><td>모든 단계를 끝냈어요</td><td>결과 보기</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <section>
+            <h2>여러 화면으로 보기</h2>
+            <p>작업 목록, 작업 상세, 완료 알림은 이렇게 보여요.</p>
+            <figure class="p-screens">
+              <div class="p-phone" role="img" aria-label="작업 목록 화면"><div class="p-phone__ui"><span class="p-phone__bar"></span><span class="p-phone__bar" style="width:70%"></span><span class="p-phone__bar" style="width:85%"></span></div></div>
+              <div class="p-phone" role="img" aria-label="작업 상세 화면"><div class="p-phone__ui"><span class="p-phone__bubble">2/3단계</span><span class="p-phone__bar"></span></div></div>
+              <div class="p-phone" role="img" aria-label="완료 알림 화면"><div class="p-phone__ui"><span class="p-phone__bubble">완료했어요</span></div></div>
+            </figure>
+          </section>
+
+          <aside class="p-note">
+            <p class="p-note__label">더 알기</p>
+            <ul><li>취소해도 이미 결제된 금액은 자동으로 환불되지 않아요. 판매처의 환불 규정을 따라요.</li><li>앱을 닫아도 일은 계속 진행돼요. 끝나면 알림을 보내요.</li></ul>
+          </aside>
+
+          <a class="p-linkcard" href="privacy.html" style="margin-top:24px">
+            <span class="p-linkcard__text"><span class="p-linkcard__label">보안 · 개요</span><span class="p-linkcard__title">루미가 개인정보를 지키는 원칙</span></span>
+            <svg class="p-icon"><use href="#i-chev-r"/></svg>
+          </a>
+        </div>
+
+        <div class="p-related">
+          <p class="p-related__label">관련 글</p>
+          <div class="p-related__list">
+            <a href="#">루미에게 일 맡기기 <svg class="p-icon p-icon--sm"><use href="#i-chev-r"/></svg></a>
+            <a href="#">결제 전에 어떻게 확인하나요? <svg class="p-icon p-icon--sm"><use href="#i-chev-r"/></svg></a>
+            <a href="#">예약한 작업 관리하기 <svg class="p-icon p-icon--sm"><use href="#i-chev-r"/></svg></a>
+          </div>
+        </div>
+      </article>
+    </div>
+  </div>
+</main>
+
+<footer class="p-footer p-art-sky">
+  <div class="p-footer__cta"><h2 class="p-h2">지금 나만의 루미를<br>만나 보세요.</h2><a class="p-btn" href="landing.html#download">앱 다운로드</a></div>
+  <div class="p-footer__row"><div><div class="p-footer__meta"><span class="p-logo__mark" aria-hidden="true"></span><span>© 2026 루미 주식회사</span></div>
+    <nav class="p-footer__links" aria-label="푸터"><a href="research.html">연구</a><a href="legal.html">개인정보 처리방침</a><a href="privacy.html">개인정보 보호</a><a href="legal.html">서비스 이용약관</a><a href="help.html">도움말</a><a href="press.html">프레스 킷</a></nav></div></div>
+</footer>
+<script type="application/json" id="p-search-index">[
+{"t":"루미에게 일 맡기기","m":"일 맡기기 · 예약, 주문, 전화를 대신","u":"help-article.html"},
+{"t":"진행 중인 일 확인하고 취소하기","m":"일 맡기기 · 멈추기, 다시 하기, 취소","u":"help-article.html"},
+{"t":"카드 저장하기","m":"연결과 금고 · 카드를 금고에 저장하는 방법","u":"help-article.html"},
+{"t":"접근 기록 보기","m":"보안과 개인정보 · 루미가 접근한 기록","u":"help-article.html"}
+]</script>
+<script src="minimal-product.js"></script>
+</body>
+</html>

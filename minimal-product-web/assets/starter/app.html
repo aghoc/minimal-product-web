@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>작업 | 루미</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="minimal-product.css">
+</head>
+<body style="color:var(--ink)">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="M4 11 12 4l8 7v9h-5v-6H9v6H4z"/></symbol>
+  <symbol id="i-task" viewBox="0 0 24 24"><path d="m5 12 4 4 10-10"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24"><path d="M5 5h14v10H9l-4 4z"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="10" rx="2.5"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></symbol>
+  <symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9 7 7M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></symbol>
+  <symbol id="i-more" viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.2" fill="currentColor"/><circle cx="12" cy="12" r="1.2" fill="currentColor"/><circle cx="19" cy="12" r="1.2" fill="currentColor"/></symbol>
+  <symbol id="i-chev-d" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+</svg>
+<div class="p-app">
+  <nav class="p-app__side" aria-label="앱 메뉴">
+    <div class="p-app__sidehead"><span class="p-logo" style="font-size:19px"><span class="p-logo__mark"></span>루미</span></div>
+    <a href="#"><svg class="p-icon p-icon--sm"><use href="#i-home"/></svg>홈</a>
+    <a href="#" aria-current="page"><svg class="p-icon p-icon--sm"><use href="#i-task"/></svg>작업</a>
+    <a href="#"><svg class="p-icon p-icon--sm"><use href="#i-chat"/></svg>대화</a>
+    <p class="p-app__group">설정</p>
+    <a href="#"><svg class="p-icon p-icon--sm"><use href="#i-lock"/></svg>금고</a>
+    <a href="#"><svg class="p-icon p-icon--sm"><use href="#i-gear"/></svg>설정</a>
+  </nav>
+
+  <main class="p-app__main">
+    <div class="p-app__top">
+      <div><h1 class="p-h4" style="font-size:24px">작업</h1><p class="p-caption">루미에게 맡긴 일을 한눈에 봐요.</p></div>
+      <div class="p-row" style="--gap:8px">
+        <label class="p-search" style="width:220px;height:32px"><svg class="p-icon p-icon--sm"><use href="#i-search"/></svg><span class="p-sr">작업 검색</span><input type="search" placeholder="작업 검색"></label>
+        <button class="p-btn p-btn--sm" type="button" data-p-open="new-task"><svg class="p-icon p-icon--sm"><use href="#i-plus"/></svg>새 작업</button>
+      </div>
+    </div>
+
+    <div class="p-grid p-grid--4 p-grid--keep2" style="--gap:16px">
+      <div class="p-panel p-panel--raised"><p class="p-stat__label">진행 중</p><p class="p-stat__value">3</p><p class="p-stat__delta">어제보다 1개 많아요</p></div>
+      <div class="p-panel p-panel--raised"><p class="p-stat__label">확인 필요</p><p class="p-stat__value">1</p><p class="p-stat__delta">결제 확인을 기다려요</p></div>
+      <div class="p-panel p-panel--raised"><p class="p-stat__label">이번 주 완료</p><p class="p-stat__value">12</p><p class="p-stat__delta">지난주 9개</p></div>
+      <div class="p-panel p-panel--raised"><p class="p-stat__label">크레딧</p><p class="p-stat__value">68%</p><div class="p-progress" style="--v:68%;margin-top:10px"><span></span></div></div>
+    </div>
+
+    <div class="p-panel p-panel--raised" style="margin-top:16px;padding:0">
+      <div class="p-row p-row--between" style="padding:16px 20px">
+        <div class="p-seg" role="tablist" aria-label="상태">
+          <button role="tab" aria-selected="true" aria-controls="t-all">전체</button>
+          <button role="tab" aria-selected="false" aria-controls="t-run" tabindex="-1">진행 중</button>
+          <button role="tab" aria-selected="false" aria-controls="t-done" tabindex="-1">완료</button>
+        </div>
+        <div class="p-popover">
+          <button class="p-btn p-btn--sm p-btn--outline" type="button" data-p-dropdown aria-controls="sort-menu" aria-expanded="false">최근 순 <svg class="p-icon p-icon--sm"><use href="#i-chev-d"/></svg></button>
+          <div class="p-menu" id="sort-menu" hidden style="right:0;top:calc(100% + 6px)"><button type="button" aria-current="true">최근 순</button><button type="button">마감 순</button><button type="button">이름 순</button></div>
+        </div>
+      </div>
+      <div id="t-all" class="p-tabpanel p-scroll">
+        <table class="p-table p-table--plain" style="font-size:14px">
+          <thead><tr><th style="padding-left:20px">작업</th><th>상태</th><th>진행</th><th class="num">비용</th><th aria-label="동작"></th></tr></thead>
+          <tbody>
+            <tr><td style="padding-left:20px"><b style="font-weight:590">제주 숙소 예약</b><br><span class="p-caption">2박 · 2명</span></td><td><span class="p-badge p-badge--warn"><span class="p-dot"></span>확인 필요</span></td><td style="min-width:140px"><div class="p-progress" style="--v:66%"><span></span></div></td><td class="num">₩248,000</td><td><button class="p-btn p-btn--sm p-btn--ghost p-btn--icon p-tip" data-tip="더 보기" aria-label="더 보기"><svg class="p-icon p-icon--sm"><use href="#i-more"/></svg></button></td></tr>
+            <tr><td style="padding-left:20px"><b style="font-weight:590">치과 예약 전화</b><br><span class="p-caption">다음 주 화요일 오전</span></td><td><span class="p-badge p-badge--accent"><span class="p-dot"></span>진행 중</span></td><td><div class="p-progress" style="--v:40%"><span></span></div></td><td class="num">—</td><td><button class="p-btn p-btn--sm p-btn--ghost p-btn--icon" aria-label="더 보기"><svg class="p-icon p-icon--sm"><use href="#i-more"/></svg></button></td></tr>
+            <tr><td style="padding-left:20px"><b style="font-weight:590">생수 정기 주문</b><br><span class="p-caption">매달 1일</span></td><td><span class="p-badge p-badge--success"><span class="p-dot"></span>완료</span></td><td><div class="p-progress" style="--v:100%"><span></span></div></td><td class="num">₩12,900</td><td><button class="p-btn p-btn--sm p-btn--ghost p-btn--icon" aria-label="더 보기"><svg class="p-icon p-icon--sm"><use href="#i-more"/></svg></button></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div id="t-run" class="p-tabpanel" hidden><div class="p-empty"><p class="p-h5">진행 중인 작업 2개</p><p class="p-small">전체 탭에서 자세히 볼 수 있어요.</p></div></div>
+      <div id="t-done" class="p-tabpanel" hidden><div class="p-empty"><p class="p-h5">완료한 작업이 여기 모여요</p><p class="p-small">이번 주에 12개를 끝냈어요.</p></div></div>
+    </div>
+
+    <div class="p-grid p-grid--2" style="--gap:16px;margin-top:16px">
+      <form class="p-panel p-panel--raised p-stack" style="--gap:20px" onsubmit="event.preventDefault();pToast('저장했어요')">
+        <div><p class="p-panel__title">알림</p><p class="p-panel__desc">어떤 일을 알려 드릴지 골라요.</p></div>
+        <label class="p-switch"><input type="checkbox" checked>결제 확인이 필요할 때</label>
+        <label class="p-switch"><input type="checkbox" checked>작업을 끝냈을 때</label>
+        <label class="p-switch"><input type="checkbox">매일 아침 요약</label>
+        <button class="p-btn p-btn--sm" style="align-self:flex-start">저장</button>
+      </form>
+      <div class="p-panel p-panel--raised p-stack" style="--gap:12px">
+        <div><p class="p-panel__title">최근 활동</p><p class="p-panel__desc">루미가 내 금고에 접근한 기록이에요.</p></div>
+        <div class="p-inset p-row p-row--between"><span><b style="font-weight:590">카드 사용</b><br><span class="p-caption">제주 숙소 예약 · 오늘 14:02</span></span><span class="p-badge p-badge--outline">카드 ··1234</span></div>
+        <div class="p-inset p-row p-row--between"><span><b style="font-weight:590">로그인 사용</b><br><span class="p-caption">예시 호텔 · 오늘 13:58</span></span><span class="p-badge p-badge--outline">아이디</span></div>
+      </div>
+    </div>
+  </main>
+</div>
+
+<dialog class="p-dialog" id="new-task" aria-labelledby="nt-title">
+  <form method="dialog">
+    <div class="p-dialog__body p-stack" style="--gap:16px">
+      <h2 class="p-h5" id="nt-title">새 작업</h2>
+      <label class="p-field"><span class="p-label">할 일</span><input class="p-input" placeholder="예: 금요일 저녁 두 명 식당 예약" required></label>
+      <label class="p-field"><span class="p-label">분류</span><select class="p-select"><option>예약</option><option>주문</option><option>전화</option></select></label>
+      <label class="p-check"><input type="checkbox" checked>결제 전에 확인받기</label>
+    </div>
+    <div class="p-dialog__foot"><button class="p-btn p-btn--sm p-btn--secondary" value="cancel" formnovalidate>취소</button><button class="p-btn p-btn--sm" value="ok">맡기기</button></div>
+  </form>
+</dialog>
+<script src="minimal-product.js"></script>
+</body>
+</html>

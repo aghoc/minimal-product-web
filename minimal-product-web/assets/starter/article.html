@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>캐릭터가 실시간으로 움직이게 하는 방법 | 루미</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="minimal-product.css">
+</head>
+<body>
+<a class="p-skip" href="#main">본문으로 건너뛰기</a>
+<header class="p-topbar" data-theme="light">
+  <div class="p-topbar__in">
+    <a class="p-logo" href="landing.html"><span class="p-logo__mark"></span>루미</a>
+    <nav class="p-nav" aria-label="주 메뉴"><a class="p-nav__link" href="research.html" aria-current="page">연구</a><a class="p-nav__link" href="privacy.html">개인정보 보호</a><a class="p-btn" href="landing.html#download">앱 다운로드</a></nav>
+  </div>
+</header>
+
+<main class="p-main p-main--sheet" id="main">
+  <article class="p-sheet" style="padding-bottom:120px">
+    <header class="p-articlehead p-wrap">
+      <h1 class="p-h1 p-h1--article">캐릭터가 실시간으로<br>움직이게 하는 방법</h1>
+      <p class="p-articlehead__lead">공개 캐릭터를 실시간 대화에 반응하는 AI 캐릭터로 바꾼 과정</p>
+      <p class="p-articlehead__meta"><time datetime="2026-07-18">2026년 7월 18일</time><span>루미 팀</span></p>
+    </header>
+
+    <figure class="p-figure p-wrap--grid" style="margin-inline:auto">
+      <!-- 실제: <video autoplay muted loop playsinline src="..."></video> -->
+      <div class="p-figure__media" style="display:grid;place-items:center"><span class="p-blob p-blob--face" style="position:relative;width:180px;height:200px;background:var(--art-lilac)"></span></div>
+      <figcaption>세 가지 방식으로 만든 캐릭터를 나란히 비교했어요.</figcaption>
+    </figure>
+
+    <div class="p-prose p-wrap--read" style="margin:72px auto 0">
+      <p>나를 이해하는 AI는 말만 잘하는 것으로는 부족해요. 표정과 몸짓이 대화와 같은 박자로 움직여야 진짜 곁에 있는 느낌이 들어요.</p>
+      <p>이 글에서는 영상 생성, 신경망 렌더링, 리그 값 생성이라는 세 가지 방법을 비교하고 왜 마지막 방법을 골랐는지 설명해요.</p>
+      <h2>왜 영상 대신 리그 값을 만들까요</h2>
+      <p>영상을 바로 만들면 어떤 모습이든 그릴 수 있지만, 한 사람에게 GPU 한 장이 필요해요. 리그 값은 숫자 몇백 개만 보내면 되고, 그리는 일은 기기가 해요.</p>
+      <div class="p-tablebox">
+        <table class="p-table">
+          <thead><tr><th></th><th>영상 생성</th><th>신경망 렌더링</th><th>리그 값 생성</th></tr></thead>
+          <tbody>
+            <tr><td>실시간으로 할 수 있는 것</td><td>그릴 수 있는 모든 것</td><td>학습한 범위 안</td><td>리그가 허락하는 전부</td></tr>
+            <tr><td>기기로 보내는 것</td><td>영상 스트림</td><td>영상 스트림</td><td>숫자 묶음</td></tr>
+            <tr><td>사용자당 GPU</td><td>약 1장</td><td>약 0.2장</td><td>약 0.01장</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <h3>두 모델과 한 가지 설계</h3>
+      <p>말하는 내용을 듣는 모델과 몸을 움직이는 모델을 나누고, 둘이 같은 시계를 보도록 했어요. 자세한 수치는 <a href="#">공개 자료</a>에 있어요.</p>
+      <blockquote>사람은 0.2초만 어긋나도 "뭔가 이상하다"고 느껴요.</blockquote>
+      <ul><li>입 모양은 소리보다 80ms 먼저 움직여요.</li><li>눈 깜빡임은 문장이 끝날 때 몰아서 넣어요.</li></ul>
+      <pre><code>rig.update({ jaw: 0.42, blink: 0, brow_l: 0.1 })</code></pre>
+    </div>
+
+    <figure class="p-figure p-wrap--grid" style="margin:72px auto 0">
+      <div class="p-figure__media p-figure__media--soft p-art-paint"></div>
+      <figcaption>리그 값 흐름도 자리</figcaption>
+    </figure>
+
+    <div class="p-wrap--read" style="margin:72px auto 0;text-align:center">
+      <a class="p-btn p-btn--glass" style="--h:60px;padding:0 29px;font-size:20px" href="landing.html#download">앱 받기</a>
+      <p class="p-caption" style="margin-top:28px;opacity:.6">캐릭터 크레딧과 라이선스 표기 자리</p>
+    </div>
+  </article>
+</main>
+
+<footer class="p-footer p-art-sky">
+  <div class="p-footer__cta"><h2 class="p-h2">지금 나만의 루미를<br>만나 보세요.</h2><a class="p-btn" href="landing.html#download">앱 다운로드</a></div>
+  <div class="p-footer__row"><div><div class="p-footer__meta"><span class="p-logo__mark" aria-hidden="true"></span><span>© 2026 루미 주식회사</span></div>
+    <nav class="p-footer__links" aria-label="푸터"><a href="research.html">연구</a><a href="legal.html">개인정보 처리방침</a><a href="privacy.html">개인정보 보호</a><a href="legal.html">서비스 이용약관</a><a href="help.html">도움말</a><a href="press.html">프레스 킷</a></nav></div></div>
+</footer>
+<script src="minimal-product.js"></script>
+</body>
+</html>
